@@ -124,7 +124,7 @@ Scales:
 
 Rules:
 - Sentence case everywhere: capitalize the first letter of every sentence, title, button and label. Overlines are the exception, always uppercase. One highlighted word per title, in `link`.
-- Positioning is generalist: "Software developer · Games, XR & tools". Content comes from the resume (`Notes/Book/Portfolio/Resume/Currículo.md`). The featured projects are XR Training Simulators (Haus), Dominoes Colors and Boompact. Never more than one accent color per element.
+- Positioning is generalist: "Software developer · Games, XR & tools". Content comes from the resume (`Notes/Book/Portfolio/Resume/Currículo.md`). The featured projects are XR Training Simulators (Haus), Dominoes Colors and He Who Loses Wins. Never more than one accent color per element.
 - Buttons, by role:
   - Primary is charcoal.
   - Accent (yellow) is for the single most important CTA on the page.
