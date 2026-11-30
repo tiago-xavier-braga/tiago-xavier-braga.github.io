@@ -65,6 +65,8 @@ Done when the pages look the same as the old site, there are no console errors, 
 
 Repo data is fetched from the GitHub GraphQL API at build time. The browser makes no API calls.
 
+> Implemented with the REST API (`/users/{user}/repos`) instead of GraphQL, so no token is needed. The home repos are picked in `repos.yaml`, not from the GitHub pins.
+
 1. Add a custom content loader `src/loaders/github.ts`. It runs one GraphQL query for user `tiago-xavier-braga`:
    - `pinnedItems(first: 6, types: REPOSITORY)` gives the featured repos, in the order you pinned them;
    - `repositories(ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false, isArchived: false)` gives the full list.

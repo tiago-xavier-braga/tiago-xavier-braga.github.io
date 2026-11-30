@@ -14,7 +14,12 @@ const profile = (await getEntry('profile', 'main'))!.data;
 const featured = (await getCollection('projects', ({ data }) => data.featured))
   .sort(byOrder)
   .slice(0, 3);
-const repos = (await getCollection('repos', ({ data }) => data.pinned)).sort(byOrder);
+const homeOrder = new Map(
+  (await getCollection('repoSettings', ({ data }) => data.home !== undefined)).map((s) => [s.id, s.data.home!]),
+);
+const repos = (await getCollection('repos', ({ id }) => homeOrder.has(id))).sort(
+  (a, b) => homeOrder.get(a.id)! - homeOrder.get(b.id)!,
+);
 const experience = (await getCollection('experience')).sort(byOrder);
 const contacts = (await getCollection('links', ({ data }) => data.contact)).sort(
   (a, b) => Number(b.data.primary) - Number(a.data.primary) || byOrder(a, b),

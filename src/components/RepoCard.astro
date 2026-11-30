@@ -12,7 +12,7 @@ const { name, description, url, language, stars, topics } = repo.data;
 
 <article class="repo reveal">
   <h3 class="h3"><a href={url}>{name}</a></h3>
-  <p class="description body-sm muted">{description}</p>
+  {description && <p class="description body-sm muted">{description}</p>}
   {showTopics && topics.length > 0 && <ul class="tags">{topics.map((topic) => <li class="tag">{topic}</li>)}</ul>}
   <p class="meta caption muted">
     <span class="language">{language}</span>

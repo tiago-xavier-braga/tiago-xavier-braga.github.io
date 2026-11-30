@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { githubRepos } from './loaders/github';
 
 const safeUrl = z
   .url()
@@ -70,17 +71,24 @@ const links = defineCollection({
 });
 
 const repos = defineCollection({
-  loader: file('./src/data/repos.yaml'),
+  loader: githubRepos('tiago-xavier-braga'),
   schema: z.object({
     name: z.string(),
-    description: z.string(),
+    description: z.string().optional(),
     url: safeUrl,
-    language: z.string(),
+    language: z.string().optional(),
     stars: z.number().int().nonnegative(),
     topics: z.array(z.string()).default([]),
-    pinned: z.boolean().default(false),
-    order: z.number().int(),
+    updatedAt: z.coerce.date(),
   }),
 });
 
-export const collections = { projects, profile, experience, links, repos };
+const repoSettings = defineCollection({
+  loader: file('./src/data/repos.yaml'),
+  schema: z.object({
+    home: z.number().int().positive().optional(),
+    hidden: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects, profile, experience, links, repos, repoSettings };

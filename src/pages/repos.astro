@@ -4,7 +4,10 @@ import Base from '../layouts/Base.astro';
 import RepoCard from '../components/RepoCard.astro';
 import Icon from '../components/Icon.astro';
 
-const repos = (await getCollection('repos')).sort((a, b) => a.data.order - b.data.order);
+const hidden = new Set((await getCollection('repoSettings', ({ data }) => data.hidden)).map((s) => s.id));
+const repos = (await getCollection('repos', ({ id }) => !hidden.has(id))).sort(
+  (a, b) => b.data.updatedAt.valueOf() - a.data.updatedAt.valueOf(),
+);
 const count = `${repos.length} ${repos.length === 1 ? 'repository' : 'repositories'}`;
 ---
 

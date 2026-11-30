@@ -14,7 +14,7 @@ Built with [Astro](https://astro.build/). The design lives in Penpot (site file,
 | Name, headline, stats, about | `src/data/profile.yaml` |
 | Experience | `src/data/experience.yaml` |
 | Contact and link-in-bio entries | `src/data/links.yaml` |
-| Repositories | `src/data/repos.yaml` |
+| Repositories | GitHub API at build time (`src/loaders/github.ts`); home picks and hidden repos in `src/data/repos.yaml` |
 
 Schemas are in `src/content.config.ts`. An invalid file fails the build. Links must be `https://` or `mailto:`.
 
