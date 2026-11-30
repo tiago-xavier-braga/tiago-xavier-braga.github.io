@@ -7,21 +7,37 @@
   stars: 1
   topics: [godot, tween, godot-addon]
   pinned: true
-- id: meshsmith
+- id: nitrofan
   order: 2
+  name: NitroFan
+  description: Fan control and temperature monitor for Acer Nitro laptops on Linux, built with GTK4 and libadwaita.
+  url: https://github.com/tiago-xavier-braga/NitroFan
+  language: Python
+  stars: 1
+  topics: [acer-nitro, fan-control, gtk4, nitrosense]
+  pinned: true
+- id: hewholoseswins
+  order: 3
+  name: HeWhoLosesWins
+  description: "Reverse checkers for the web, where you win by losing all your pieces: a minimax CPU opponent and 50 puzzles."
+  url: https://github.com/tiago-xavier-braga/HeWhoLosesWins
+  language: GDScript
+  stars: 1
+  topics: [checkers-game, godot, web]
+  pinned: true
+- id: meshsmith
+  order: 4
   name: Meshsmith
   description: Turns a reference photo or a text prompt into a game-ready 3D asset for Unity, Godot and Blender.
   url: https://github.com/tiago-xavier-braga/Meshsmith
   language: JavaScript
   stars: 0
   topics: [gltf, procedural-generation, threejs]
-  pinned: true
 - id: godotaddons
-  order: 3
+  order: 5
   name: GodotAddons
   description: Monorepo of reusable addons for the Godot Engine.
   url: https://github.com/tiago-xavier-braga/GodotAddons
   language: GDScript
   stars: 1
   topics: [gdscript, godot]
-  pinned: true
