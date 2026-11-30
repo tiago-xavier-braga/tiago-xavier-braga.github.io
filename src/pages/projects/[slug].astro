@@ -5,6 +5,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Highlight from '../../components/Highlight.astro';
 import Icon from '../../components/Icon.astro';
+import Gallery from '../../components/Gallery.astro';
 
 export const getStaticPaths = (async () => {
   const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -99,11 +100,7 @@ const details = [
       data.screenshots.length > 0 && (
         <section class="screenshots">
           <h2 class="h2">Screenshots</h2>
-          <div class="shots">
-            {data.screenshots.map((shot) => (
-              <Image src={shot} alt="" width={768} />
-            ))}
-          </div>
+          <Gallery images={data.screenshots} title={data.title} />
         </section>
       )
     }
@@ -213,16 +210,6 @@ const details = [
     padding-bottom: var(--space-96);
   }
 
-  .shots {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-24);
-  }
-
-  .shots :global(img) {
-    border-radius: var(--radius-xl);
-  }
-
   .next {
     background: var(--color-surface);
   }
@@ -258,10 +245,6 @@ const details = [
 
     .body {
       padding-bottom: var(--space-64);
-    }
-
-    .shots {
-      grid-template-columns: 1fr;
     }
 
     .next-inner {

@@ -1,0 +1,254 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image, getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+
+interface Props {
+  images: ImageMetadata[];
+  title: string;
+}
+
+const { images, title } = Astro.props;
+const full = await Promise.all(images.map((src) => getImage({ src, width: Math.min(src.width, 1600) })));
+---
+
+<div class="gallery" data-title={title}>
+  <ul class="grid">
+    {
+      images.map((src, i) => (
+        <li>
+          <a class="thumb" href={full[i].src} aria-label={`Open screenshot ${i + 1} of ${images.length}`}>
+            <Image src={src} alt="" width={640} />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <dialog class="lightbox" aria-label={`${title} screenshots`}>
+    <img class="full" alt="" />
+    <p class="count" aria-live="polite"></p>
+    <button class="control close" type="button" aria-label="Close">
+      <Icon name="close" size={24} />
+    </button>
+    {
+      images.length > 1 && (
+        <>
+          <button class="control prev" type="button" aria-label="Previous screenshot">
+            <Icon name="arrow-left" size={24} />
+          </button>
+          <button class="control next" type="button" aria-label="Next screenshot">
+            <Icon name="arrow-right" size={24} />
+          </button>
+        </>
+      )
+    }
+  </dialog>
+</div>
+
+<script>
+  for (const gallery of document.querySelectorAll<HTMLElement>('.gallery')) {
+    const links = [...gallery.querySelectorAll<HTMLAnchorElement>('.thumb')];
+    const dialog = gallery.querySelector('dialog');
+    const image = dialog?.querySelector<HTMLImageElement>('.full');
+    const count = dialog?.querySelector<HTMLElement>('.count');
+    if (!dialog || !image || !count) continue;
+
+    let index = 0;
+    const show = (i: number) => {
+      index = (i + links.length) % links.length;
+      image.src = links[index].href;
+      image.alt = `${gallery.dataset.title} screenshot ${index + 1}`;
+      count.textContent = `${index + 1} / ${links.length}`;
+    };
+
+    links.forEach((link, i) =>
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        show(i);
+        dialog.showModal();
+        document.documentElement.classList.add('lightbox-open');
+      }),
+    );
+
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('lightbox-open');
+      links[index].focus();
+    });
+
+    dialog.addEventListener('click', (event) => {
+      const target = event.target as Element;
+      if (target === dialog) dialog.close();
+      else if (target.closest('.close')) dialog.close();
+      else if (target.closest('.prev')) show(index - 1);
+      else if (target.closest('.next')) show(index + 1);
+    });
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(index - 1);
+      if (event.key === 'ArrowRight') show(index + 1);
+    });
+
+    let touchX = 0;
+    dialog.addEventListener('touchstart', (event) => (touchX = event.touches[0].clientX), { passive: true });
+    dialog.addEventListener('touchend', (event) => {
+      const dx = event.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+    });
+  }
+</script>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-24);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .thumb {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+  }
+
+  .thumb:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  .thumb :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 300ms ease;
+  }
+
+  .thumb:hover :global(img) {
+    transform: scale(1.04);
+  }
+
+  .lightbox {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: var(--space-64) 88px;
+    border: 0;
+    background: rgb(3 25 30 / 0.94);
+    color: #fff;
+  }
+
+  .lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fade-in 200ms ease;
+  }
+
+  .lightbox::backdrop {
+    background: transparent;
+  }
+
+  .full {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: var(--radius-lg);
+  }
+
+  .count {
+    position: absolute;
+    top: 28px;
+    left: var(--space-24);
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .control {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: rgb(255 255 255 / 0.12);
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .control:hover {
+    background: rgb(255 255 255 / 0.24);
+  }
+
+  .control:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  .close {
+    top: var(--space-16);
+    right: var(--space-16);
+  }
+
+  .prev,
+  .next {
+    top: 50%;
+    translate: 0 -50%;
+  }
+
+  .prev {
+    left: var(--space-24);
+  }
+
+  .next {
+    right: var(--space-24);
+  }
+
+  :global(html.lightbox-open) {
+    overflow: hidden;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .thumb :global(img) {
+      transition: none;
+    }
+
+    .lightbox[open] {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-16);
+    }
+
+    .thumb {
+      border-radius: var(--radius-lg);
+    }
+
+    .lightbox {
+      padding: 72px var(--space-16);
+    }
+
+    .prev,
+    .next {
+      top: auto;
+      bottom: var(--space-16);
+      translate: none;
+    }
+  }
+</style>
