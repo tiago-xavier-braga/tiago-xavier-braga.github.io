@@ -25,7 +25,11 @@ const platformLabels = { steam: 'Steam', itchio: 'itch.io', playstore: 'Google P
     {
       latest && (
         <article class="latest">
-          <div class="cover" />
+          {latest.data.cover ? (
+            <Image class="cover" src={latest.data.cover} alt="" width={840} loading="eager" />
+          ) : (
+            <div class="cover" />
+          )}
           <div class="latest-body">
             <p class="overline muted">
               Latest release{latest.data.platform && ` · ${platformLabels[latest.data.platform]}`}
@@ -86,7 +90,11 @@ const platformLabels = { steam: 'Steam', itchio: 'itch.io', playstore: 'Google P
   }
 
   .cover {
+    display: block;
+    width: 100%;
+    height: auto;
     aspect-ratio: 16 / 9;
+    object-fit: cover;
     background: var(--color-border);
   }
 
