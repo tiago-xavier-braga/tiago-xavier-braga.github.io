@@ -19,6 +19,7 @@ screenshots:
   - ../../assets/projects/he-who-loses-wins/screenshot-04-match-must-capture.png
   - ../../assets/projects/he-who-loses-wins/screenshot-05-puzzle-sections.png
   - ../../assets/projects/he-who-loses-wins/screenshot-06-puzzle-solved.png
+released: 2026-10-14
 featured: true
 order: 3
 ---

@@ -1,7 +1,7 @@
-- id: dominoes-colors
+- id: he-who-loses-wins
   order: 1
-  label: Play Dominoes Colors on Steam
-  url: https://store.steampowered.com/app/2372580/Dominoes_Colors/
+  label: Play He Who Loses Wins
+  url: https://tiago-xavier-braga.github.io/HeWhoLosesWins/
   highlight: true
 - id: portfolio
   order: 2
