@@ -11,11 +11,11 @@ const repos = (await getCollection('repos', ({ id }) => !hidden.has(id))).sort(
 const count = `${repos.length} ${repos.length === 1 ? 'repository' : 'repositories'}`;
 ---
 
-<Base title="Open source" description="Tools and libraries for Godot and Unity, built in the open." current="open-source">
+<Base title="Open source" description="Games, apps, tools and libraries, built in the open." current="open-source">
   <section class="container header">
     <p class="overline">Open source</p>
     <h1 class="display">Code I <em class="hl">share</em>.</h1>
-    <p class="lead">Tools and libraries for Godot and Unity, built in the open.</p>
+    <p class="lead">Games, apps, tools and libraries, built in the open.</p>
   </section>
 
   <section class="container list" aria-label="Repositories">
