@@ -184,6 +184,18 @@ const details = [
     color: var(--color-text);
   }
 
+  .content :global(a) {
+    color: var(--color-link);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .content :global(a:hover) {
+    text-decoration-thickness: 2px;
+  }
+
   .details {
     display: grid;
     gap: var(--space-24);
