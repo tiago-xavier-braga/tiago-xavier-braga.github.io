@@ -24,7 +24,13 @@ featured: true
 order: 2
 ---
 
-Puzzle game built at Pequi Hills Studio, where each piece placed on the board combines its color with the piece next to it. The result becomes the color of the piece's blank side, so every move sets the input for the next one. A stage is solved when the last mix matches the target piece. The game was showcased at gamescom latam 2024, in the Panorama Brasil area.
+Puzzle game built at Pequi Hills Studio, where each piece placed on the board combines its color with the piece next to it. The result becomes the color of the piece's blank side, so every move sets the input for the next one. A stage is solved when the last mix matches the target piece.
+
+## Recognition
+
+Selected for **Panorama Brasil** at gamescom latam 2024, part of the BIG Festival, where the game was shown at the Pequi Hills booth. See the [game's page on gamescom latam](https://latam.gamescom.global/en/online/#2024/game/dominoes-colors).
+
+![Selected, Panorama Brasil, gamescom latam BIG Festival 2024](../../assets/projects/dominoes-colors/laurel-panorama-brasil-2024.webp)
 
 ## Systems
 
