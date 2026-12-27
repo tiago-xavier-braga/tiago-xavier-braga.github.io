@@ -11,7 +11,7 @@ const latest = (await getCollection('projects', ({ data }) => data.featured && d
   (a, b) => (b.data.released?.getTime() ?? 0) - (a.data.released?.getTime() ?? 0) || a.data.order - b.data.order,
 )[0];
 
-const platformLabels = { steam: 'Steam', itchio: 'itch.io', playstore: 'Google Play', github: 'GitHub' };
+const platformLabels = { steam: 'Steam', itchio: 'itch.io', playstore: 'Google Play', github: 'GitHub', web: 'Web' };
 ---
 
 <Base title="Links" minimal>

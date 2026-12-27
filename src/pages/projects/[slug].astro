@@ -24,13 +24,14 @@ const storeLabels = {
   itchio: 'Play on itch.io',
   playstore: 'Get it on Google Play',
   github: 'View on GitHub',
+  web: 'Visit website',
 };
 
 const meta = [
   ['Role', data.role],
   ['Period', data.period],
   ['Platforms', data.platforms],
-  ['Engine', data.engine],
+  [data.categories.includes('tool') ? 'Built with' : 'Engine', data.engine],
 ].filter((item): item is [string, string] => Boolean(item[1]));
 
 const details = [

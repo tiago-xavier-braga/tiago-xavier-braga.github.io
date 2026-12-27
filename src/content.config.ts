@@ -17,7 +17,7 @@ const projects = defineCollection({
       summary: z.string(),
       tags: z.array(z.string()).min(1),
       categories: z.array(z.enum(['client', 'game', 'xr', 'tool'])).min(1),
-      platform: z.enum(['itchio', 'steam', 'playstore', 'github']).optional(),
+      platform: z.enum(['itchio', 'steam', 'playstore', 'github', 'web']).optional(),
       url: safeUrl.optional(),
       client: z.string().optional(),
       role: z.string().optional(),
