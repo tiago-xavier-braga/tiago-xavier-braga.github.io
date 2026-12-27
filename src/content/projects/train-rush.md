@@ -16,7 +16,7 @@ screenshots:
   - ../../assets/projects/train-rush/screenshot-start.png
   - ../../assets/projects/train-rush/screenshot-departure.png
   - ../../assets/projects/train-rush/screenshot-upgrades.png
-order: 6
+order: 7
 ---
 
 Arcade tycoon game set in a two-platform train station. The player opens fence gates so passengers queue up and board the wagons, then pulls a lever to send the train off. Every boarded passenger pays a ticket, and the coins buy more wagons, more seats and faster trains. Play the Godot version in the browser on [GitHub Pages](https://tiago-xavier-braga.github.io/TrainRushGodot/), or see the [original Unity project](https://github.com/tiago-xavier-braga/TrainRush).

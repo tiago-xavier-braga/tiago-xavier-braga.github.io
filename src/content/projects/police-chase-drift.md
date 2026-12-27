@@ -16,7 +16,7 @@ screenshots:
   - ../../assets/projects/police-chase-drift/screenshot-cutscene-hit.png
   - ../../assets/projects/police-chase-drift/screenshot-garage.png
   - ../../assets/projects/police-chase-drift/screenshot-game-over.png
-order: 5
+order: 6
 ---
 
 Arcade chase game set in a city block. Police cars spawn at the farthest point and hunt the player down. Every hit costs health, and the run ends when health reaches zero or the car falls into the water. Play the Godot version in the browser on [GitHub Pages](https://tiago-xavier-braga.github.io/PoliceChaseDriftGodot/), or see the [original Unity project](https://github.com/tiago-xavier-braga/PoliceChaseDrift).

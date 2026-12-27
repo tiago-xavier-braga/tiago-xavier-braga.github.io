@@ -21,7 +21,7 @@ screenshots:
   - ../../assets/projects/he-who-loses-wins/screenshot-06-puzzle-solved.png
 released: 2026-10-14
 featured: true
-order: 3
+order: 4
 ---
 
 Checkers with the goal reversed: the first player to lose all their pieces, or to run out of legal moves, wins. Built in Godot 4 as a 2D web game and released in 2026. Play it in the browser on [GitHub Pages](https://tiago-xavier-braga.github.io/HeWhoLosesWins/).
